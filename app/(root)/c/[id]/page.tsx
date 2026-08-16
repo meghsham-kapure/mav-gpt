@@ -1,6 +1,8 @@
 import React from 'react';
 import { getConversationById } from '../../../../features/conversation/actions/conversation-action';
 import { notFound } from 'next/navigation';
+import { loadChatMessages } from '../../../../features/ai/actions/chat-store';
+import { ConversationView } from '../../../../features/conversation/components/conversation-view';
 type ConversationPageProps = {
   params: Promise<{ id: string}>
 };
@@ -13,8 +15,14 @@ const page = async ({ params }: ConversationPageProps) => {
     notFound();
   }
 
+  const initialMessage = await loadChatMessages(id)
+
   return (
-    <div>ConversationID: {id}</div>
+    <ConversationView
+      key={id}
+      conversationId={id}
+      initialMessages={initialMessage}
+    />
   )
 }
 export default page;

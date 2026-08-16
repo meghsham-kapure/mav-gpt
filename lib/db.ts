@@ -5,15 +5,28 @@ const globalForPrisma = globalThis as unknown as {
     prisma : PrismaClient | undefined;
 }
 
-function createPrismaClient (){
-    const url = process.env.DATABASE_URL;
+function getDatabaseUrl() {
+    const connectionString = process.env.DATABASE_URL;
 
-    if(!url) {
+    if (!connectionString) {
         throw new Error("DATABASE_URL is not set");
     }
 
+    const url = new URL(connectionString);
+    const sslMode = url.searchParams.get("sslmode");
+
+    if (sslMode === "prefer" || sslMode === "require" || sslMode === "verify-ca") {
+        url.searchParams.set("sslmode", "verify-full");
+    }
+
+    return url.toString();
+}
+
+function createPrismaClient (){
+    const url = getDatabaseUrl();
+
     const adapter= new PrismaPg({
-        connectionString: process.env.DATABASE_URL,
+        connectionString: url,
     });
     
     return new PrismaClient({adapter});
