@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Oxanium } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "next-themes";
 import {
   ClerkProvider,
   Show,
@@ -10,6 +9,7 @@ import {
   UserButton,
 } from "@clerk/nextjs";
 import QueryProvider from "@/components/provider/query-provider";
+import { ThemeProvider } from "@/components/provider/theme-provider";
 
 const oxanium = Oxanium({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -38,12 +38,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
           <QueryProvider>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="system"
-              enableSystem
-              disableTransitionOnChange
-            >
+            <ThemeProvider defaultTheme="system" enableSystem>
               {children}
             </ThemeProvider>
           </QueryProvider>

@@ -48,7 +48,25 @@ export async function readConversations(): Promise<ConversionListItem[]> {
 
   return prisma.conversation.findMany({
     where: { userId: user.id, isArchived: false },
-    orderBy: [{ isPinned: "desc" }, { lastMessagedAt: "dest" }],
+    orderBy: [{ isPinned: "desc" }, { lastMessageAt: "desc" }],
+    select: {
+      id: true,
+      title: true,
+      isPinned: true,
+      isArchived: true,
+      lastMessageAt: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+}
+
+export async function getConversationById(conversationId: string) {
+  const user = await requireUser();
+  await assertOwnConversation(conversationId, user.id);
+
+  return prisma.conversation.findFirst({
+    where: { id: conversationId },
     select: {
       id: true,
       title: true,

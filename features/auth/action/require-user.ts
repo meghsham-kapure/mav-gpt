@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
+import { log } from 'console';
 
 export async function requireUser() {
   const { userId } = await auth.protect();
@@ -16,4 +17,3 @@ export async function requireUser() {
 
   return user;
 }
- 

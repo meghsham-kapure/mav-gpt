@@ -17,7 +17,7 @@ export async function onBoard() {
       clerkId: clerkUser.id,
       email,
       firstName: clerkUser.firstName,
-      lasstName: clerkUser.lastName,
+      lastName: clerkUser.lastName,
       imageUrl: clerkUser.imageUrl,
     },
     update: {

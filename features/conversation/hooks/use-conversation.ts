@@ -38,7 +38,7 @@ export function useCreateConversation() {
   });
 }
 
-export function useUserUpdateConversation() {
+export function useUpdateConversation() {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -69,7 +69,7 @@ export function useDeleteConversation(activeId?: string) {
   const queryClient = useQueryClient();
   const router = useRouter();
 
-  useMutation({
+  return useMutation({
     mutationFn: (id: string) => deleteConversation(id),
     onSuccess: ({ id }) => {
       void queryClient.invalidateQueries({

@@ -1,5 +1,6 @@
 import React from "react";
 
+// layout component for sign-in page
 const AuthLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <section className="flex flex-col h-screen items-center justify-center">
